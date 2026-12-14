@@ -1305,7 +1305,7 @@
         id: `q3`,
         theme: `bases`,
         type: `qcm`,
-        prompt: `Qu'affiche la deuxième ligne ci-dessous en Java, et pourquoi ?`,
+        prompt: `Qu'affiche la troisième ligne du code ci-dessous en Java, et pourquoi ?`,
         code: `int x = 2;\nint y = 3;\nSystem.out.println("x+y=" + x + y);`,
         options: [`x+y=23`, `x+y=5`, `x+y=2+3`, `Erreur de compilation`],
         correct: 0,
@@ -1418,7 +1418,7 @@
         code: `int val = 20;\nint compteur = 1;\ndo {\n    ++compteur;\n    --val;\n} while (compteur <= val);`,
         options: [`10 fois`, `9 fois`, `11 fois`, `20 fois`],
         correct: 0,
-        explanation: `À chaque itération, compteur augmente de 1 et val diminue de 1. Après 10 tours, compteur vaut 11 et val vaut 10 : le test 11 <= 10 devient faux, donc la boucle s'arrête après exactement 10 passages.`
+        explanation: `À chaque itération, compteur augmente de 1 et val diminue de 1. Après 10 passages, compteur vaut 11 (car il démarrait à 1) et val vaut 10 : le test 11 <= 10 devient faux, donc la boucle s'arrête après exactement 10 passages.`
       },
       {
         id: `q13`,
@@ -1635,7 +1635,7 @@
         id: `q29`,
         theme: `algorithmes`,
         type: `qcm`,
-        prompt: `Parmi les tris étudiés en R1.01, lequel repose sur le principe « diviser pour régner » autour d'un pivot, est récursif et parallélisable ?`,
+        prompt: `Parmi les tris étudiés en R1.01, lequel repose sur le principe « diviser pour régner » autour d'un pivot et s'implémente naturellement de manière récursive ?`,
         code: ``,
         options: [
           `Le tri rapide (Quicksort)`,
@@ -1644,7 +1644,7 @@
           `Le tri par insertion`
         ],
         correct: 0,
-        explanation: `Quicksort partitionne le tableau autour d'un pivot puis trie récursivement les deux sous-tableaux en parallèle si besoin. Il est en place mais non stable, contrairement aux tris sélection, bulles et insertion (qui sont stables mais en O(n²)).`
+        explanation: `Quicksort partitionne le tableau autour d'un pivot puis trie récursivement les deux sous-tableaux. Il s'exécute en place avec une complexité moyenne en O(n log n), contrairement aux tris par sélection, à bulles et par insertion qui sont en O(n²).`
       },
       {
         id: `q30`,
@@ -2040,7 +2040,6 @@
     }
 
     function prepareQuestionWithShuffledOptions(q) {
-      // Keep Vrai/Faux in fixed Vrai then Faux order; shuffle QCM options
       if (q.type === `tf`) {
         return {
           base: q,
@@ -2086,7 +2085,6 @@
     }
 
     function getShapeSvg(index) {
-      // Pure wordless geometric SVGs (Kahoot triangle, diamond, circle, square)
       if (index === 0) {
         return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="var(--on-primary)"/></svg>`;
       }
@@ -2173,7 +2171,6 @@
         });
       }
 
-      // Timer handling
       const timerLabel = document.getElementById(`timer-label`);
       const timerVal = document.getElementById(`timer-value`);
       const timerFill = document.getElementById(`timer-fill`);
@@ -2220,7 +2217,7 @@
 
         if (quiz.remainingMs <= 0) {
           stopQuestionTimer();
-          submitAnswer(-1); // Timeout
+          submitAnswer(-1);
         }
       }, 100);
     }
@@ -2287,7 +2284,6 @@
         pointsEarned: pointsEarned
       });
 
-      // Style answer tiles
       const tiles = document.querySelectorAll(`#answers-container .answer-tile`);
       tiles.forEach(function (tile) {
         tile.disabled = true;
@@ -2301,13 +2297,11 @@
         }
       });
 
-      // Update HUD
       const ptsEl = document.getElementById(`hud-points`);
       const strEl = document.getElementById(`hud-streak`);
       if (ptsEl) ptsEl.textContent = quiz.score + ` pts`;
       if (strEl) strEl.textContent = `Série : ` + quiz.streak;
 
-      // Show explanation box
       const feedbackBox = document.getElementById(`feedback-box`);
       const feedbackTitle = document.getElementById(`feedback-title`);
       const feedbackExp = document.getElementById(`feedback-explanation`);
@@ -2414,7 +2408,6 @@
         retryBtn.textContent = `Rejouer mes ${mistakes.length} erreur${mistakes.length > 1 ? `s` : ``}`;
       }
 
-      // Theme bars
       const barsEl = document.getElementById(`results-theme-bars`);
       if (barsEl) {
         barsEl.innerHTML = ``;
@@ -2439,7 +2432,6 @@
         });
       }
 
-      // Detailed recap
       const listEl = document.getElementById(`results-review-list`);
       if (listEl) {
         listEl.innerHTML = ``;
